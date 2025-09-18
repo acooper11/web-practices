@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Practice 2</title>
+</head>
+<body>
+	<h1>Practice 2</h1>
+	
+	
+	<h3>Border Color (0-255)</h3>
+	R: <input type="number" id="borderR" min="0" max="255" value="0">
+	G: <input type="number" id="borderG" min="0" max="255" value="0">
+	B: <input type="number" id="borderB" min="0" max="255" value="0">
+
+	<h3>Border Width (px)</h3>
+	<input type="number" id="borderWidth" min="0" max="4">
+
+	<h3>Background Color (0-255)</h3>
+	R: <input type="number" id="bgR" min="0" max="255" value="0">
+	G: <input type="number" id="bgG" min="0" max="255" value="0">
+	B: <input type="number" id="bgB" min="0" max="255" value="0">
+
+	<br><br>
+	<button id="applyBtn">Change Color</button>
+
+	<p id="demoParagraph" style="border:4px solid rgb(0,0,0); padding:10px; background-color: rgb(255,255,255);">
+		Dummy paragraph
+	</p>
+	
+	<script>
+		const demo = document.getElementById('demoParagraph');
+   		 const btn = document.getElementById('applyBtn');
+
+    btn.addEventListener('click', () => {
+      // Get border RGB
+      const rB = parseInt(document.getElementById('borderR').value) || 0;
+      const gB = parseInt(document.getElementById('borderG').value) || 0;
+      const bB = parseInt(document.getElementById('borderB').value) || 0;
+
+      // Get border width
+      const width = parseInt(document.getElementById('borderWidth').value) || 4;
+
+      // Get background RGB
+      const rBG = parseInt(document.getElementById('bgR').value) || 255;
+      const gBG = parseInt(document.getElementById('bgG').value) || 255;
+      const bBG = parseInt(document.getElementById('bgB').value) || 255;
+
+      // Apply styles
+      demo.style.borderColor = `rgb(${rB},${gB},${bB})`;
+      demo.style.borderWidth = width + 'px';
+      demo.style.backgroundColor = `rgb(${rBG},${gBG},${bBG})`;
+    });
+  </script>
+</body>
+</html>
